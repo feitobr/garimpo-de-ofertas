@@ -229,6 +229,12 @@ src="https://www.facebook.com/tr?id=2524829161355171&ev=PageView&noscript=1"
 <script>
   document.getElementById('cta-main').setAttribute('href', WHATSAPP_GROUP_LINK);
 
+  document.getElementById('cta-main').addEventListener('click', function(){
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', { content_name: 'Entrar no grupo Garimpo de Ofertas' });
+    }
+  });
+
   // Atraso inicial aleatório no pulso do ponto "grupo ativo agora": só um sorteio
   // no load, sem setInterval extra, pra ele não ficar perfeitamente em fase.
   var dot = document.querySelector('.proof .dot');
